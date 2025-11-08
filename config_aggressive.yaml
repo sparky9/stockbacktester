@@ -1,0 +1,408 @@
+# Aggressive Configuration for Enhanced Stock Analyzer
+# High-risk/high-reward settings for maximum profit potential
+
+# =============================================================================
+# TECHNICAL INDICATORS CONFIGURATION (Aggressive/Sensitive)
+# =============================================================================
+technical_indicators:
+  # Fast Moving Averages for Quick Signals
+  sma:
+    enabled: true
+    parameter_ranges:
+      window: [5, 10, 15, 20]  # Shorter periods for faster signals
+  
+  ema:
+    enabled: true
+    parameter_ranges:
+      window: [5, 8, 12, 21]  # Very responsive EMAs
+  
+  dema:
+    enabled: true
+    parameter_ranges:
+      window: [10, 14, 21]  # Double EMA for reduced lag
+  
+  # Sensitive Momentum Indicators
+  rsi:
+    enabled: true
+    parameter_ranges:
+      window: [7, 9, 14]  # Shorter periods for quick signals
+      overbought: [65, 70, 75]  # Lower thresholds for earlier signals
+      oversold: [25, 30, 35]  # Higher thresholds for earlier signals
+  
+  stochastic:
+    enabled: true
+    parameter_ranges:
+      k_window: [7, 9, 14]  # Fast stochastic
+      d_window: [3, 5]  # Quick smoothing
+      overbought: [70, 75, 80]  # Earlier overbought signals
+      oversold: [20, 25, 30]  # Earlier oversold signals
+  
+  williams_r:
+    enabled: true
+    parameter_ranges:
+      window: [7, 14, 21]
+      overbought: [-25, -20, -15]  # Aggressive thresholds
+      oversold: [-85, -80, -75]
+  
+  cci:
+    enabled: true
+    parameter_ranges:
+      window: [14, 20]
+      overbought: [80, 100, 150]  # Lower thresholds for quick signals
+      oversold: [-80, -100, -150]
+  
+  # Aggressive Trend Indicators
+  macd:
+    enabled: true
+    parameter_ranges:
+      fast_period: [5, 8, 12]  # Faster MACD
+      slow_period: [16, 21, 26]
+      signal_period: [5, 7, 9]  # Faster signal line
+  
+  adx:
+    enabled: true
+    parameter_ranges:
+      window: [14, 20]
+      trend_threshold: [15, 20, 25]  # Lower threshold to catch trends early
+  
+  parabolic_sar:
+    enabled: true
+    parameter_ranges:
+      af_start: [0.02, 0.03]  # More aggressive acceleration
+      af_increment: [0.02, 0.03]
+      af_max: [0.2, 0.3]
+  
+  # Tight Volatility Bands
+  bollinger_bands:
+    enabled: true
+    parameter_ranges:
+      window: [10, 15, 20]  # Shorter periods
+      std_dev: [1.5, 2.0]  # Tighter bands for more signals
+  
+  atr:
+    enabled: true
+    parameter_ranges:
+      window: [7, 14, 21]
+      multiplier: [1.0, 1.5, 2.0]  # Tighter stops for aggressive trading
+  
+  keltner_channels:
+    enabled: true
+    parameter_ranges:
+      window: [15, 20]
+      multiplier: [1.5, 2.0]
+  
+  # Volume Momentum Indicators
+  cmf:
+    enabled: true
+    parameter_ranges:
+      window: [14, 21]
+  
+  obv:
+    enabled: true
+    parameter_ranges: {}
+  
+  vwap:
+    enabled: true
+    parameter_ranges:
+      window: [10, 20]  # Shorter VWAP
+  
+  ad_line:
+    enabled: true
+    parameter_ranges: {}
+
+# =============================================================================
+# RULE GENERATION CONFIGURATION (Aggressive)
+# =============================================================================
+rule_generation:
+  max_combinations: 2000  # Higher number for more aggressive testing
+  generation_method: "comprehensive"  # Test everything
+  
+  entry_rules:
+    min_conditions: 1  # Allow single condition entries for speed
+    max_conditions: 3  # Keep complexity moderate
+    
+  exit_rules:
+    min_conditions: 1
+    max_conditions: 3  # Multiple exit strategies
+  
+  logical_operators:
+    - "AND"
+    - "OR"  # Allow OR logic for more aggressive entries
+    - "AND_NOT"
+  
+  rule_categories:
+    trend_following: true
+    mean_reversion: true
+    momentum: true  # Key for aggressive strategies
+    volatility_breakout: true  # High-risk/high-reward
+    volume_confirmation: true
+    multi_timeframe: false  # Keep it single timeframe for speed
+
+# =============================================================================
+# AGGRESSIVE RULE DEFINITIONS
+# =============================================================================
+rule_definitions:
+  # Aggressive Trend Rules
+  price_above_sma:
+    description: "Price is above Simple Moving Average"
+    parameters: ["sma_window"]
+  
+  price_below_sma:
+    description: "Price is below Simple Moving Average"
+    parameters: ["sma_window"]
+  
+  ema_crossover_bullish:
+    description: "Fast EMA crosses above Slow EMA"
+    parameters: ["fast_ema", "slow_ema"]
+  
+  ema_crossover_bearish:
+    description: "Fast EMA crosses below Slow EMA"
+    parameters: ["fast_ema", "slow_ema"]
+  
+  # Aggressive Momentum Rules
+  rsi_oversold:
+    description: "RSI is oversold (aggressive threshold)"
+    parameters: ["rsi_window", "oversold_level"]
+  
+  rsi_overbought:
+    description: "RSI is overbought (aggressive threshold)"
+    parameters: ["rsi_window", "overbought_level"]
+  
+  rsi_momentum_up:
+    description: "RSI showing strong upward momentum"
+    parameters: ["rsi_window"]
+  
+  rsi_momentum_down:
+    description: "RSI showing strong downward momentum"
+    parameters: ["rsi_window"]
+  
+  stoch_oversold:
+    description: "Stochastic oversold (aggressive)"
+    parameters: ["stoch_k", "stoch_d", "oversold_level"]
+  
+  stoch_overbought:
+    description: "Stochastic overbought (aggressive)"
+    parameters: ["stoch_k", "stoch_d", "overbought_level"]
+  
+  williams_r_oversold:
+    description: "Williams %R oversold (aggressive)"
+    parameters: ["williams_r_window", "oversold_level"]
+  
+  williams_r_overbought:
+    description: "Williams %R overbought (aggressive)"
+    parameters: ["williams_r_window", "overbought_level"]
+  
+  cci_oversold:
+    description: "CCI oversold (aggressive threshold)"
+    parameters: ["cci_window", "oversold_level"]
+  
+  cci_overbought:
+    description: "CCI overbought (aggressive threshold)"
+    parameters: ["cci_window", "overbought_level"]
+  
+  # Fast MACD Signals
+  macd_bullish_crossover:
+    description: "MACD bullish crossover (fast settings)"
+    parameters: ["macd_fast", "macd_slow", "macd_signal"]
+  
+  macd_bearish_crossover:
+    description: "MACD bearish crossover (fast settings)"
+    parameters: ["macd_fast", "macd_slow", "macd_signal"]
+  
+  macd_histogram_rising:
+    description: "MACD histogram showing momentum"
+    parameters: ["macd_fast", "macd_slow", "macd_signal"]
+  
+  # Breakout Rules (High Risk/Reward)
+  breakout_high:
+    description: "Price breaks above recent high"
+    parameters: ["lookback_period"]
+  
+  breakdown_low:
+    description: "Price breaks below recent low"
+    parameters: ["lookback_period"]
+  
+  bb_breakout_upper:
+    description: "Price breaks above upper Bollinger Band"
+    parameters: ["bb_window", "bb_std"]
+  
+  bb_breakout_lower:
+    description: "Price breaks below lower Bollinger Band"
+    parameters: ["bb_window", "bb_std"]
+  
+  keltner_breakout_upper:
+    description: "Price breaks above upper Keltner Channel"
+    parameters: ["keltner_window", "keltner_multiplier"]
+  
+  keltner_breakout_lower:
+    description: "Price breaks below lower Keltner Channel"
+    parameters: ["keltner_window", "keltner_multiplier"]
+  
+  # Volume Spike Rules
+  volume_explosive:
+    description: "Explosive volume increase"
+    parameters: ["volume_multiplier", "volume_window"]
+  
+  volume_breakout:
+    description: "Volume breakout confirming price move"
+    parameters: ["volume_multiplier", "volume_window"]
+  
+  # Parabolic SAR
+  psar_bullish_flip:
+    description: "Parabolic SAR flips bullish"
+    parameters: ["af_start", "af_increment", "af_max"]
+  
+  psar_bearish_flip:
+    description: "Parabolic SAR flips bearish"
+    parameters: ["af_start", "af_increment", "af_max"]
+  
+  # Gap Trading
+  gap_up:
+    description: "Price gaps up (aggressive momentum)"
+    parameters: ["gap_threshold"]
+  
+  gap_down:
+    description: "Price gaps down (aggressive momentum)"
+    parameters: ["gap_threshold"]
+  
+  # Volatility Expansion
+  atr_expansion:
+    description: "Volatility expanding rapidly"
+    parameters: ["atr_window"]
+  
+  bb_squeeze_release:
+    description: "Bollinger Band squeeze releasing"
+    parameters: ["bb_window", "bb_std"]
+
+# =============================================================================
+# AGGRESSIVE BACKTESTING PARAMETERS
+# =============================================================================
+backtesting:
+  initial_capital: 10000
+  commission: 0.001
+  slippage: 0.001
+  
+  position_sizing:
+    method: "fixed_percentage"
+    percentage: 1.0  # Use all available capital (maximum aggression)
+  
+  risk_management:
+    max_portfolio_risk: 0.05  # 5% risk per trade (aggressive)
+    stop_loss_atr_multiple: 1.5  # Tight stops for quick exits
+    take_profit_atr_multiple: 4.0  # High profit targets
+    trailing_stop_enabled: true
+    trailing_stop_atr_multiple: 1.0  # Very tight trailing stops
+  
+  performance_filters:
+    min_trades: 3  # Lower threshold to catch aggressive strategies
+    min_win_rate: 0.25  # Lower win rate acceptable if profit factor is high
+    min_profit_factor: 1.5  # Higher profit factor requirement
+    max_drawdown: 0.40  # Accept higher drawdown for higher returns
+
+# =============================================================================
+# AGGRESSIVE STRATEGY GENERATION
+# =============================================================================
+strategy_generation:
+  optimization:
+    method: "random_search"  # Explore more combinations quickly
+    random_samples: 2000
+    random_seed: 42
+  
+  validation:
+    walk_forward: false  # Skip for speed in aggressive mode
+    train_ratio: 0.8
+    validation_ratio: 0.2
+    min_validation_trades: 2
+
+# =============================================================================
+# OUTPUT SETTINGS (Focus on Top Performers)
+# =============================================================================
+output:
+  save_results: true
+  output_formats: ["csv", "json", "html"]
+  
+  generate_charts: true
+  chart_formats: ["html"]
+  top_strategies_charts: 20  # More charts for aggressive strategies
+  
+  detailed_reports: true
+  include_trade_list: true
+  include_monthly_breakdown: false  # Skip for speed
+  include_parameter_sensitivity: true
+  
+  ranking_criteria:
+    primary: "total_return"  # Pure performance focus
+    secondary: "profit_factor"
+    tertiary: "sharpe_ratio"
+
+# =============================================================================
+# AGGRESSIVE EXECUTION SETTINGS
+# =============================================================================
+execution:
+  parallel_processing: true
+  max_workers: 6  # More workers for faster processing
+  
+  progress_updates: true
+  log_level: "WARNING"  # Reduce logging for speed
+  
+  cache_data: true
+  cache_indicators: true
+
+# =============================================================================
+# AGGRESSIVE STRATEGY PRESETS
+# =============================================================================
+strategy_presets:
+  momentum_breakout:
+    description: "High-momentum breakout strategy"
+    entry_rules: ["breakout_high", "volume_explosive", "rsi_momentum_up"]
+    exit_rules: ["rsi_overbought", "psar_bearish_flip"]
+    parameters:
+      lookback_period: 10
+      volume_multiplier: 3.0
+      rsi_window: 9
+      overbought_level: 65
+      af_start: 0.03
+  
+  scalping_reversal:
+    description: "Fast scalping with quick reversals"
+    entry_rules: ["rsi_oversold", "bb_breakout_lower"]
+    exit_rules: ["rsi_momentum_up", "bb_breakout_upper"]
+    parameters:
+      rsi_window: 7
+      oversold_level: 35
+      bb_window: 10
+      bb_std: 1.5
+  
+  volatility_expansion:
+    description: "Trade volatility expansion events"
+    entry_rules: ["bb_squeeze_release", "atr_expansion", "volume_breakout"]
+    exit_rules: ["bb_breakout_upper", "atr_contraction"]
+    parameters:
+      bb_window: 15
+      bb_std: 1.5
+      atr_window: 7
+      volume_multiplier: 2.5
+  
+  gap_trading:
+    description: "Aggressive gap trading strategy"
+    entry_rules: ["gap_up", "volume_explosive"]
+    exit_rules: ["gap_down", "rsi_overbought"]
+    parameters:
+      gap_threshold: 0.02
+      volume_multiplier: 2.0
+      rsi_window: 9
+      overbought_level: 70
+  
+  triple_momentum:
+    description: "Triple momentum confirmation strategy"
+    entry_rules: ["rsi_momentum_up", "macd_histogram_rising", "stoch_oversold"]
+    exit_rules: ["rsi_overbought", "macd_bearish_crossover"]
+    parameters:
+      rsi_window: 9
+      macd_fast: 5
+      macd_slow: 16
+      macd_signal: 5
+      stoch_k: 7
+      stoch_d: 3
+      oversold_level: 30
+      overbought_level: 65

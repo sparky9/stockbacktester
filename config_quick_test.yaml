@@ -1,0 +1,236 @@
+# Quick Test Configuration for Enhanced Stock Analyzer
+# Optimized for fast testing and development - reduced complexity for quick results
+
+# =============================================================================
+# TECHNICAL INDICATORS CONFIGURATION (Simplified)
+# =============================================================================
+technical_indicators:
+  # Essential Moving Averages Only
+  sma:
+    enabled: true
+    parameter_ranges:
+      window: [20, 50]
+  
+  ema:
+    enabled: true
+    parameter_ranges:
+      window: [12, 26]
+  
+  # Core Momentum Indicators
+  rsi:
+    enabled: true
+    parameter_ranges:
+      window: [14]
+      overbought: [70]
+      oversold: [30]
+  
+  # Essential Trend Indicator
+  macd:
+    enabled: true
+    parameter_ranges:
+      fast_period: [12]
+      slow_period: [26]
+      signal_period: [9]
+  
+  # Basic Volatility Indicator
+  bollinger_bands:
+    enabled: true
+    parameter_ranges:
+      window: [20]
+      std_dev: [2.0]
+  
+  # Volume Confirmation
+  cmf:
+    enabled: true
+    parameter_ranges:
+      window: [21]
+  
+  # Disable complex indicators for speed
+  stochastic:
+    enabled: false
+  williams_r:
+    enabled: false
+  cci:
+    enabled: false
+  adx:
+    enabled: false
+  parabolic_sar:
+    enabled: false
+  keltner_channels:
+    enabled: false
+  obv:
+    enabled: false
+  vwap:
+    enabled: false
+  ad_line:
+    enabled: false
+  dema:
+    enabled: false
+  atr:
+    enabled: true
+    parameter_ranges:
+      window: [14]
+
+# =============================================================================
+# RULE GENERATION CONFIGURATION (Limited for Speed)
+# =============================================================================
+rule_generation:
+  max_combinations: 100  # Reduced for quick testing
+  generation_method: "random"
+  
+  entry_rules:
+    min_conditions: 1
+    max_conditions: 2  # Reduced complexity
+    
+  exit_rules:
+    min_conditions: 1
+    max_conditions: 1  # Single exit condition
+  
+  logical_operators:
+    - "AND"  # Only AND logic for simplicity
+  
+  rule_categories:
+    trend_following: true
+    mean_reversion: true
+    momentum: true
+    volatility_breakout: false  # Disabled
+    volume_confirmation: false  # Disabled
+    multi_timeframe: false
+
+# =============================================================================
+# SIMPLIFIED RULE DEFINITIONS
+# =============================================================================
+rule_definitions:
+  # Basic Trend Rules
+  price_above_sma: 
+    description: "Price is above Simple Moving Average"
+    parameters: ["sma_window"]
+  
+  price_below_sma:
+    description: "Price is below Simple Moving Average"
+    parameters: ["sma_window"]
+  
+  ema_crossover_bullish:
+    description: "Fast EMA crosses above Slow EMA"
+    parameters: ["fast_ema", "slow_ema"]
+  
+  ema_crossover_bearish:
+    description: "Fast EMA crosses below Slow EMA"
+    parameters: ["fast_ema", "slow_ema"]
+  
+  # Basic Momentum Rules
+  rsi_oversold:
+    description: "RSI is oversold"
+    parameters: ["rsi_window", "oversold_level"]
+  
+  rsi_overbought:
+    description: "RSI is overbought"
+    parameters: ["rsi_window", "overbought_level"]
+  
+  # Basic MACD Rules
+  macd_bullish_crossover:
+    description: "MACD line crosses above signal line"
+    parameters: ["macd_fast", "macd_slow", "macd_signal"]
+  
+  macd_bearish_crossover:
+    description: "MACD line crosses below signal line"
+    parameters: ["macd_fast", "macd_slow", "macd_signal"]
+  
+  # Basic Bollinger Band Rules
+  price_touches_bb_lower:
+    description: "Price touches or goes below lower Bollinger Band"
+    parameters: ["bb_window", "bb_std"]
+  
+  price_touches_bb_upper:
+    description: "Price touches or goes above upper Bollinger Band"
+    parameters: ["bb_window", "bb_std"]
+  
+  # Basic Volume Rule
+  volume_surge:
+    description: "Volume is above average by specified multiplier"
+    parameters: ["volume_multiplier", "volume_window"]
+
+# =============================================================================
+# BACKTESTING PARAMETERS (Simplified)
+# =============================================================================
+backtesting:
+  initial_capital: 10000
+  commission: 0.001
+  slippage: 0.001
+  
+  position_sizing:
+    method: "fixed_percentage"
+    percentage: 0.95
+  
+  risk_management:
+    stop_loss_atr_multiple: 2.0
+  
+  performance_filters:
+    min_trades: 3  # Lower threshold for quick testing
+    min_win_rate: 0.30
+    min_profit_factor: 1.0
+    max_drawdown: 0.30
+
+# =============================================================================
+# EXECUTION SETTINGS (Optimized for Speed)
+# =============================================================================
+execution:
+  parallel_processing: true
+  max_workers: 2  # Conservative for stability
+  
+  progress_updates: true
+  log_level: "INFO"
+  
+  cache_data: true
+  cache_indicators: true
+
+# =============================================================================
+# OUTPUT SETTINGS (Minimal for Speed)
+# =============================================================================
+output:
+  save_results: true
+  output_formats: ["csv", "json"]  # Skip HTML for speed
+  
+  generate_charts: true
+  chart_formats: ["html"]
+  top_strategies_charts: 5  # Reduced number
+  
+  detailed_reports: false  # Skip detailed reports for speed
+  include_trade_list: false
+  include_monthly_breakdown: false
+  include_parameter_sensitivity: false
+  
+  ranking_criteria:
+    primary: "total_return"  # Simple ranking
+    secondary: "win_rate"
+    tertiary: "total_trades"
+
+# =============================================================================
+# SIMPLE STRATEGY PRESETS
+# =============================================================================
+strategy_presets:
+  simple_ema_crossover:
+    description: "Basic EMA crossover strategy"
+    entry_rules: ["ema_crossover_bullish"]
+    exit_rules: ["ema_crossover_bearish"]
+    parameters:
+      fast_ema: 12
+      slow_ema: 26
+  
+  simple_rsi_mean_reversion:
+    description: "Basic RSI mean reversion"
+    entry_rules: ["rsi_oversold"]
+    exit_rules: ["rsi_overbought"]
+    parameters:
+      rsi_window: 14
+      oversold_level: 30
+      overbought_level: 70
+  
+  simple_macd_momentum:
+    description: "Basic MACD momentum strategy"
+    entry_rules: ["macd_bullish_crossover"]
+    exit_rules: ["macd_bearish_crossover"]
+    parameters:
+      macd_fast: 12
+      macd_slow: 26
+      macd_signal: 9

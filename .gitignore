@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+build_env/
+ENV/
+.pytest_cache/
+*.pytest_cache
+
+# Build artifacts
+build/
+dist/
+*.exe
+*.spec
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test results & logs
+test_results/
+*.log
+build_log.txt
+
+# Data files (users should generate their own)
+*.csv
+*.xlsx
+*_results*.json
+*_results*.html
+failure_analysis_*.html
+final_optimized_*.json
+fixed_analysis_*.json
+quick_diagnosis_results.json
+
+# PyInstaller specific
+*.spec

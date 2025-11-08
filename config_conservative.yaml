@@ -1,0 +1,309 @@
+# Conservative Configuration for Enhanced Stock Analyzer
+# Risk-averse settings focused on capital preservation and steady returns
+
+# =============================================================================
+# TECHNICAL INDICATORS CONFIGURATION (Risk-Focused)
+# =============================================================================
+technical_indicators:
+  # Long-term Moving Averages for Trend Confirmation
+  sma:
+    enabled: true
+    parameter_ranges:
+      window: [50, 100, 200]  # Longer periods for stability
+  
+  ema:
+    enabled: true
+    parameter_ranges:
+      window: [21, 50, 100]  # Longer EMAs
+  
+  # Conservative Momentum Settings
+  rsi:
+    enabled: true
+    parameter_ranges:
+      window: [21, 28]  # Longer periods for stability
+      overbought: [75, 80]  # Higher thresholds
+      oversold: [20, 25]  # Lower thresholds
+  
+  stochastic:
+    enabled: true
+    parameter_ranges:
+      k_window: [21, 28]  # Longer periods
+      d_window: [5, 7]
+      overbought: [80, 85]  # Conservative levels
+      oversold: [15, 20]
+  
+  # Trend Confirmation Indicators
+  macd:
+    enabled: true
+    parameter_ranges:
+      fast_period: [12, 16]
+      slow_period: [26, 34]  # Slower settings
+      signal_period: [9, 11]
+  
+  adx:
+    enabled: true
+    parameter_ranges:
+      window: [20, 28]  # Longer periods
+      trend_threshold: [25, 30]  # Higher threshold for trend confirmation
+  
+  # Volatility Control
+  bollinger_bands:
+    enabled: true
+    parameter_ranges:
+      window: [25, 30]  # Longer periods
+      std_dev: [2.0, 2.5]  # Standard to slightly wider bands
+  
+  atr:
+    enabled: true
+    parameter_ranges:
+      window: [20, 28]  # Longer periods for stability
+      multiplier: [2.5, 3.0]  # Higher multipliers for wider stops
+  
+  # Volume Confirmation
+  cmf:
+    enabled: true
+    parameter_ranges:
+      window: [21, 28]  # Longer periods
+  
+  obv:
+    enabled: true
+    parameter_ranges: {}
+  
+  vwap:
+    enabled: true
+    parameter_ranges:
+      window: [30, 50]  # Longer VWAP periods
+  
+  # Disable high-frequency indicators
+  williams_r:
+    enabled: false
+  cci:
+    enabled: false
+  parabolic_sar:
+    enabled: false
+  keltner_channels:
+    enabled: false
+  ad_line:
+    enabled: false
+  dema:
+    enabled: false
+
+# =============================================================================
+# RULE GENERATION CONFIGURATION (Conservative Approach)
+# =============================================================================
+rule_generation:
+  max_combinations: 500  # Moderate number for thorough analysis
+  generation_method: "template_based"  # Focus on proven strategies
+  
+  entry_rules:
+    min_conditions: 2  # Multiple confirmations required
+    max_conditions: 4  # Strong confirmation
+    
+  exit_rules:
+    min_conditions: 1
+    max_conditions: 2  # Simple exits
+  
+  logical_operators:
+    - "AND"  # Require all conditions (more conservative)
+  
+  rule_categories:
+    trend_following: true  # Primary focus
+    mean_reversion: true
+    momentum: false  # Avoid pure momentum plays
+    volatility_breakout: false  # Avoid high-risk breakouts
+    volume_confirmation: true  # Important for conservative approach
+    multi_timeframe: false
+
+# =============================================================================
+# CONSERVATIVE RULE DEFINITIONS
+# =============================================================================
+rule_definitions:
+  # Strong Trend Rules (Multiple Confirmations)
+  price_above_sma_strong:
+    description: "Price significantly above SMA (trend confirmation)"
+    parameters: ["sma_window"]
+  
+  price_below_sma_strong:
+    description: "Price significantly below SMA (downtrend confirmation)"
+    parameters: ["sma_window"]
+  
+  ema_trend_confirmed:
+    description: "Multiple EMA alignment confirms trend"
+    parameters: ["fast_ema", "slow_ema"]
+  
+  # Conservative Momentum (Avoid Extremes)
+  rsi_mild_oversold:
+    description: "RSI mildly oversold (avoiding extremes)"
+    parameters: ["rsi_window", "oversold_level"]
+  
+  rsi_mild_overbought:
+    description: "RSI mildly overbought (avoiding extremes)"
+    parameters: ["rsi_window", "overbought_level"]
+  
+  rsi_neutral_rising:
+    description: "RSI rising from neutral zone"
+    parameters: ["rsi_window"]
+  
+  # Strong MACD Signals
+  macd_strong_bullish:
+    description: "Strong MACD bullish signal with confirmation"
+    parameters: ["macd_fast", "macd_slow", "macd_signal"]
+  
+  macd_divergence_bullish:
+    description: "MACD showing bullish divergence"
+    parameters: ["macd_fast", "macd_slow", "macd_signal"]
+  
+  # Volume Confirmation (Important for Conservative Approach)
+  volume_steady_increase:
+    description: "Steady volume increase (not spike)"
+    parameters: ["volume_window"]
+  
+  volume_above_average:
+    description: "Volume consistently above average"
+    parameters: ["volume_multiplier", "volume_window"]
+  
+  cmf_consistently_positive:
+    description: "CMF consistently positive over period"
+    parameters: ["cmf_window"]
+  
+  # Volatility Control
+  low_volatility_breakout:
+    description: "Breakout during low volatility period"
+    parameters: ["atr_window", "lookback_period"]
+  
+  bb_middle_cross:
+    description: "Price crossing BB middle band (trend change)"
+    parameters: ["bb_window", "bb_std"]
+  
+  # ADX Trend Strength
+  adx_strong_trend:
+    description: "ADX indicates strong trend"
+    parameters: ["adx_window", "trend_threshold"]
+
+# =============================================================================
+# CONSERVATIVE BACKTESTING PARAMETERS
+# =============================================================================
+backtesting:
+  initial_capital: 10000
+  commission: 0.001
+  slippage: 0.002  # Higher slippage assumption for safety
+  
+  position_sizing:
+    method: "fixed_percentage"
+    percentage: 0.80  # Use only 80% of capital (keep 20% cash buffer)
+  
+  risk_management:
+    max_portfolio_risk: 0.015  # 1.5% max risk per trade (very conservative)
+    stop_loss_atr_multiple: 2.5  # Wider stops
+    take_profit_atr_multiple: 3.5  # Higher profit targets
+    trailing_stop_enabled: true  # Protect profits
+    trailing_stop_atr_multiple: 2.0
+  
+  performance_filters:
+    min_trades: 8  # Higher minimum for statistical validity
+    min_win_rate: 0.45  # Higher win rate requirement
+    min_profit_factor: 1.3  # Higher profit factor requirement
+    max_drawdown: 0.15  # Lower maximum drawdown tolerance
+
+# =============================================================================
+# STRATEGY GENERATION SETTINGS (Conservative)
+# =============================================================================
+strategy_generation:
+  optimization:
+    method: "grid_search"  # Thorough testing
+    
+  validation:
+    walk_forward: true  # Important for conservative approach
+    train_ratio: 0.6
+    validation_ratio: 0.4
+    min_validation_trades: 5
+
+# =============================================================================
+# OUTPUT AND REPORTING SETTINGS
+# =============================================================================
+output:
+  save_results: true
+  output_formats: ["csv", "json", "html", "excel"]
+  
+  generate_charts: true
+  chart_formats: ["html", "png"]
+  top_strategies_charts: 15  # More charts for analysis
+  
+  detailed_reports: true
+  include_trade_list: true
+  include_monthly_breakdown: true
+  include_parameter_sensitivity: true
+  include_risk_analysis: true
+  
+  ranking_criteria:
+    primary: "risk_adjusted_return"  # Focus on risk-adjusted performance
+    secondary: "max_drawdown"  # Prioritize low drawdown
+    tertiary: "profit_factor"  # Consistent profitability
+
+# =============================================================================
+# EXECUTION SETTINGS
+# =============================================================================
+execution:
+  parallel_processing: true
+  max_workers: 3
+  
+  progress_updates: true
+  log_level: "INFO"
+  
+  cache_data: true
+  cache_indicators: true
+
+# =============================================================================
+# CONSERVATIVE STRATEGY PRESETS
+# =============================================================================
+strategy_presets:
+  conservative_trend_following:
+    description: "Multi-confirmation trend following with risk controls"
+    entry_rules: ["price_above_sma_strong", "ema_trend_confirmed", "volume_above_average", "adx_strong_trend"]
+    exit_rules: ["price_below_sma_strong", "rsi_mild_overbought"]
+    parameters:
+      sma_window: 50
+      fast_ema: 21
+      slow_ema: 50
+      volume_multiplier: 1.2
+      adx_window: 20
+      trend_threshold: 25
+      rsi_window: 21
+      overbought_level: 75
+    
+  defensive_mean_reversion:
+    description: "Conservative mean reversion with multiple confirmations"
+    entry_rules: ["rsi_mild_oversold", "bb_middle_cross", "cmf_consistently_positive", "volume_steady_increase"]
+    exit_rules: ["rsi_neutral_rising", "price_above_sma_strong"]
+    parameters:
+      rsi_window: 21
+      oversold_level: 25
+      bb_window: 25
+      bb_std: 2.0
+      cmf_window: 21
+      sma_window: 50
+  
+  quality_momentum:
+    description: "High-quality momentum with strong confirmations"
+    entry_rules: ["macd_strong_bullish", "volume_above_average", "adx_strong_trend"]
+    exit_rules: ["macd_divergence_bullish", "volume_steady_increase"]
+    parameters:
+      macd_fast: 12
+      macd_slow: 26
+      macd_signal: 9
+      volume_multiplier: 1.3
+      adx_window: 20
+      trend_threshold: 25
+  
+  low_volatility_breakout:
+    description: "Breakout strategy during low volatility periods"
+    entry_rules: ["low_volatility_breakout", "volume_surge", "ema_trend_confirmed"]
+    exit_rules: ["atr_expansion", "rsi_mild_overbought"]
+    parameters:
+      atr_window: 20
+      lookback_period: 30
+      volume_multiplier: 1.5
+      fast_ema: 21
+      slow_ema: 50
+      rsi_window: 21
+      overbought_level: 75

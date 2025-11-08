@@ -1,0 +1,621 @@
+# Comprehensive Configuration for Enhanced Stock Analyzer
+# Maximum analysis depth with all indicators and extensive rule combinations
+
+# =============================================================================
+# TECHNICAL INDICATORS CONFIGURATION (All Enabled)
+# =============================================================================
+technical_indicators:
+  # All Moving Averages
+  sma:
+    enabled: true
+    parameter_ranges:
+      window: [5, 10, 15, 20, 30, 50, 100, 200]
+  
+  ema:
+    enabled: true
+    parameter_ranges:
+      window: [5, 8, 12, 21, 26, 50, 100, 200]
+  
+  dema:
+    enabled: true
+    parameter_ranges:
+      window: [10, 14, 21, 28]
+  
+  wma:
+    enabled: true
+    parameter_ranges:
+      window: [14, 20, 28, 50]
+  
+  # All Momentum Oscillators
+  rsi:
+    enabled: true
+    parameter_ranges:
+      window: [7, 9, 14, 21, 25]
+      overbought: [65, 70, 75, 80]
+      oversold: [20, 25, 30, 35]
+  
+  stochastic:
+    enabled: true
+    parameter_ranges:
+      k_window: [7, 9, 14, 21]
+      d_window: [3, 5, 7]
+      overbought: [70, 75, 80, 85]
+      oversold: [15, 20, 25, 30]
+  
+  williams_r:
+    enabled: true
+    parameter_ranges:
+      window: [14, 20, 28]
+      overbought: [-25, -20, -15, -10]
+      oversold: [-90, -85, -80, -75]
+  
+  cci:
+    enabled: true
+    parameter_ranges:
+      window: [14, 20, 28]
+      overbought: [80, 100, 150, 200]
+      oversold: [-80, -100, -150, -200]
+  
+  # All Trend Indicators
+  macd:
+    enabled: true
+    parameter_ranges:
+      fast_period: [5, 8, 12, 16]
+      slow_period: [16, 21, 26, 34]
+      signal_period: [5, 7, 9, 11]
+  
+  adx:
+    enabled: true
+    parameter_ranges:
+      window: [14, 20, 28]
+      trend_threshold: [15, 20, 25, 30, 35]
+  
+  parabolic_sar:
+    enabled: true
+    parameter_ranges:
+      af_start: [0.02, 0.03]
+      af_increment: [0.02, 0.03]
+      af_max: [0.2, 0.3]
+  
+  # All Volatility Indicators
+  bollinger_bands:
+    enabled: true
+    parameter_ranges:
+      window: [10, 15, 20, 25, 30]
+      std_dev: [1.5, 2.0, 2.5, 3.0]
+  
+  atr:
+    enabled: true
+    parameter_ranges:
+      window: [7, 14, 20, 28]
+      multiplier: [1.0, 1.5, 2.0, 2.5, 3.0]
+  
+  keltner_channels:
+    enabled: true
+    parameter_ranges:
+      window: [15, 20, 25, 30]
+      multiplier: [1.5, 2.0, 2.5, 3.0]
+  
+  # All Volume Indicators
+  cmf:
+    enabled: true
+    parameter_ranges:
+      window: [14, 21, 28]
+  
+  obv:
+    enabled: true
+    parameter_ranges: {}
+  
+  vwap:
+    enabled: true
+    parameter_ranges:
+      window: [10, 14, 20, 30, 50]
+  
+  ad_line:
+    enabled: true
+    parameter_ranges: {}
+
+# =============================================================================
+# COMPREHENSIVE RULE GENERATION
+# =============================================================================
+rule_generation:
+  max_combinations: 5000  # Maximum for thorough analysis
+  generation_method: "mixed"  # Use all generation methods
+  
+  entry_rules:
+    min_conditions: 1
+    max_conditions: 5  # Allow complex strategies
+    
+  exit_rules:
+    min_conditions: 1
+    max_conditions: 4
+  
+  logical_operators:
+    - "AND"
+    - "OR"
+    - "AND_NOT"
+  
+  rule_categories:
+    trend_following: true
+    mean_reversion: true
+    momentum: true
+    volatility_breakout: true
+    volume_confirmation: true
+    multi_timeframe: true  # Enable for comprehensive analysis
+
+# =============================================================================
+# EXTENSIVE RULE DEFINITIONS
+# =============================================================================
+rule_definitions:
+  # Basic Trend Rules
+  price_above_sma:
+    description: "Price is above Simple Moving Average"
+    parameters: ["sma_window"]
+  
+  price_below_sma:
+    description: "Price is below Simple Moving Average"
+    parameters: ["sma_window"]
+  
+  ema_crossover_bullish:
+    description: "Fast EMA crosses above Slow EMA"
+    parameters: ["fast_ema", "slow_ema"]
+  
+  ema_crossover_bearish:
+    description: "Fast EMA crosses below Slow EMA"
+    parameters: ["fast_ema", "slow_ema"]
+  
+  sma_ema_alignment:
+    description: "SMA and EMA alignment confirms trend"
+    parameters: ["sma_window", "ema_window"]
+  
+  # Advanced Trend Rules
+  multiple_ma_bullish:
+    description: "Multiple moving averages in bullish alignment"
+    parameters: ["fast_ma", "medium_ma", "slow_ma"]
+  
+  multiple_ma_bearish:
+    description: "Multiple moving averages in bearish alignment"
+    parameters: ["fast_ma", "medium_ma", "slow_ma"]
+  
+  dema_crossover_bullish:
+    description: "DEMA crossing above price (reduced lag signal)"
+    parameters: ["dema_window"]
+  
+  # Momentum Rules (All Variations)
+  rsi_oversold:
+    description: "RSI is oversold"
+    parameters: ["rsi_window", "oversold_level"]
+  
+  rsi_overbought:
+    description: "RSI is overbought"
+    parameters: ["rsi_window", "overbought_level"]
+  
+  rsi_rising:
+    description: "RSI is rising (gaining momentum)"
+    parameters: ["rsi_window"]
+  
+  rsi_falling:
+    description: "RSI is falling (losing momentum)"
+    parameters: ["rsi_window"]
+  
+  rsi_divergence_bullish:
+    description: "RSI showing bullish divergence with price"
+    parameters: ["rsi_window"]
+  
+  rsi_divergence_bearish:
+    description: "RSI showing bearish divergence with price"
+    parameters: ["rsi_window"]
+  
+  stoch_oversold:
+    description: "Stochastic is oversold"
+    parameters: ["stoch_k", "stoch_d", "oversold_level"]
+  
+  stoch_overbought:
+    description: "Stochastic is overbought"
+    parameters: ["stoch_k", "stoch_d", "overbought_level"]
+  
+  stoch_k_d_crossover:
+    description: "Stochastic %K crosses above %D"
+    parameters: ["stoch_k", "stoch_d"]
+  
+  williams_r_oversold:
+    description: "Williams %R is oversold"
+    parameters: ["williams_r_window", "oversold_level"]
+  
+  williams_r_overbought:
+    description: "Williams %R is overbought"
+    parameters: ["williams_r_window", "overbought_level"]
+  
+  cci_oversold:
+    description: "CCI is oversold"
+    parameters: ["cci_window", "oversold_level"]
+  
+  cci_overbought:
+    description: "CCI is overbought"
+    parameters: ["cci_window", "overbought_level"]
+  
+  cci_zero_cross_up:
+    description: "CCI crosses above zero line"
+    parameters: ["cci_window"]
+  
+  # MACD Variations
+  macd_bullish_crossover:
+    description: "MACD line crosses above signal line"
+    parameters: ["macd_fast", "macd_slow", "macd_signal"]
+  
+  macd_bearish_crossover:
+    description: "MACD line crosses below signal line"
+    parameters: ["macd_fast", "macd_slow", "macd_signal"]
+  
+  macd_zero_cross_up:
+    description: "MACD crosses above zero line"
+    parameters: ["macd_fast", "macd_slow", "macd_signal"]
+  
+  macd_zero_cross_down:
+    description: "MACD crosses below zero line"
+    parameters: ["macd_fast", "macd_slow", "macd_signal"]
+  
+  macd_histogram_rising:
+    description: "MACD histogram is rising"
+    parameters: ["macd_fast", "macd_slow", "macd_signal"]
+  
+  macd_histogram_falling:
+    description: "MACD histogram is falling"
+    parameters: ["macd_fast", "macd_slow", "macd_signal"]
+  
+  # ADX Rules
+  adx_strong_trend:
+    description: "ADX indicates strong trending market"
+    parameters: ["adx_window", "trend_threshold"]
+  
+  adx_weak_trend:
+    description: "ADX indicates weak/ranging market"
+    parameters: ["adx_window", "trend_threshold"]
+  
+  adx_rising:
+    description: "ADX is rising (trend strengthening)"
+    parameters: ["adx_window"]
+  
+  # Parabolic SAR
+  psar_bullish_flip:
+    description: "Parabolic SAR flips to bullish"
+    parameters: ["af_start", "af_increment", "af_max"]
+  
+  psar_bearish_flip:
+    description: "Parabolic SAR flips to bearish"
+    parameters: ["af_start", "af_increment", "af_max"]
+  
+  price_above_psar:
+    description: "Price is above Parabolic SAR"
+    parameters: ["af_start", "af_increment", "af_max"]
+  
+  # Bollinger Band Rules
+  price_touches_bb_lower:
+    description: "Price touches lower Bollinger Band"
+    parameters: ["bb_window", "bb_std"]
+  
+  price_touches_bb_upper:
+    description: "Price touches upper Bollinger Band"
+    parameters: ["bb_window", "bb_std"]
+  
+  bb_breakout_upper:
+    description: "Price breaks above upper Bollinger Band"
+    parameters: ["bb_window", "bb_std"]
+  
+  bb_breakout_lower:
+    description: "Price breaks below lower Bollinger Band"
+    parameters: ["bb_window", "bb_std"]
+  
+  bb_squeeze:
+    description: "Bollinger Bands are squeezing"
+    parameters: ["bb_window", "bb_std"]
+  
+  bb_expansion:
+    description: "Bollinger Bands are expanding"
+    parameters: ["bb_window", "bb_std"]
+  
+  bb_middle_cross_up:
+    description: "Price crosses above BB middle line"
+    parameters: ["bb_window", "bb_std"]
+  
+  bb_middle_cross_down:
+    description: "Price crosses below BB middle line"
+    parameters: ["bb_window", "bb_std"]
+  
+  # Keltner Channel Rules
+  keltner_breakout_upper:
+    description: "Price breaks above upper Keltner Channel"
+    parameters: ["keltner_window", "keltner_multiplier"]
+  
+  keltner_breakout_lower:
+    description: "Price breaks below lower Keltner Channel"
+    parameters: ["keltner_window", "keltner_multiplier"]
+  
+  # Volume Rules
+  volume_surge:
+    description: "Volume surge above average"
+    parameters: ["volume_multiplier", "volume_window"]
+  
+  volume_dry_up:
+    description: "Volume drying up below average"
+    parameters: ["volume_multiplier", "volume_window"]
+  
+  volume_breakout:
+    description: "Volume confirms price breakout"
+    parameters: ["volume_multiplier", "volume_window"]
+  
+  cmf_positive:
+    description: "Chaikin Money Flow is positive"
+    parameters: ["cmf_window"]
+  
+  cmf_negative:
+    description: "Chaikin Money Flow is negative"
+    parameters: ["cmf_window"]
+  
+  cmf_divergence:
+    description: "CMF showing divergence with price"
+    parameters: ["cmf_window"]
+  
+  obv_rising:
+    description: "On Balance Volume is rising"
+    parameters: []
+  
+  obv_falling:
+    description: "On Balance Volume is falling"
+    parameters: []
+  
+  obv_breakout:
+    description: "OBV confirms price breakout"
+    parameters: []
+  
+  # VWAP Rules
+  price_above_vwap:
+    description: "Price is above VWAP"
+    parameters: ["vwap_window"]
+  
+  price_below_vwap:
+    description: "Price is below VWAP"
+    parameters: ["vwap_window"]
+  
+  vwap_cross_up:
+    description: "Price crosses above VWAP"
+    parameters: ["vwap_window"]
+  
+  vwap_cross_down:
+    description: "Price crosses below VWAP"
+    parameters: ["vwap_window"]
+  
+  # Price Action Rules
+  breakout_high:
+    description: "Price breaks above recent high"
+    parameters: ["lookback_period"]
+  
+  breakdown_low:
+    description: "Price breaks below recent low"
+    parameters: ["lookback_period"]
+  
+  inside_bar:
+    description: "Inside bar formation"
+    parameters: []
+  
+  outside_bar:
+    description: "Outside bar formation"
+    parameters: []
+  
+  higher_high:
+    description: "Higher high formation"
+    parameters: ["lookback_period"]
+  
+  lower_low:
+    description: "Lower low formation"
+    parameters: ["lookback_period"]
+  
+  higher_low:
+    description: "Higher low formation (bullish)"
+    parameters: ["lookback_period"]
+  
+  lower_high:
+    description: "Lower high formation (bearish)"
+    parameters: ["lookback_period"]
+  
+  # ATR-based Rules
+  atr_expansion:
+    description: "ATR expanding (volatility increasing)"
+    parameters: ["atr_window"]
+  
+  atr_contraction:
+    description: "ATR contracting (volatility decreasing)"
+    parameters: ["atr_window"]
+  
+  atr_stop_hit:
+    description: "ATR-based stop loss level hit"
+    parameters: ["atr_window", "atr_multiplier"]
+  
+  atr_profit_target:
+    description: "ATR-based profit target reached"
+    parameters: ["atr_window", "atr_multiplier"]
+  
+  # Gap Rules
+  gap_up:
+    description: "Gap up opening"
+    parameters: ["gap_threshold"]
+  
+  gap_down:
+    description: "Gap down opening"
+    parameters: ["gap_threshold"]
+  
+  gap_fill:
+    description: "Gap getting filled"
+    parameters: ["gap_threshold"]
+
+# =============================================================================
+# COMPREHENSIVE BACKTESTING PARAMETERS
+# =============================================================================
+backtesting:
+  initial_capital: 10000
+  commission: 0.001
+  slippage: 0.001
+  
+  position_sizing:
+    method: "risk_based"  # Advanced position sizing
+    max_risk_per_trade: 0.02
+    base_position_size: 0.10
+  
+  risk_management:
+    max_portfolio_risk: 0.06  # 6% total portfolio risk
+    stop_loss_atr_multiple: 2.0
+    take_profit_atr_multiple: 3.0
+    trailing_stop_enabled: true
+    trailing_stop_atr_multiple: 1.5
+    max_consecutive_losses: 5
+    drawdown_stop: 0.20  # Stop trading at 20% drawdown
+  
+  performance_filters:
+    min_trades: 10  # Higher minimum for statistical significance
+    min_win_rate: 0.30
+    min_profit_factor: 1.2
+    max_drawdown: 0.30
+    min_sharpe_ratio: 0.5
+    min_expectancy: 0.01
+
+# =============================================================================
+# COMPREHENSIVE STRATEGY GENERATION
+# =============================================================================
+strategy_generation:
+  optimization:
+    method: "genetic_algorithm"  # Most thorough optimization
+    population_size: 100
+    generations: 50
+    mutation_rate: 0.15
+    crossover_rate: 0.7
+  
+  validation:
+    walk_forward: true  # Essential for comprehensive analysis
+    walk_forward_periods: 5
+    train_ratio: 0.60
+    validation_ratio: 0.20
+    test_ratio: 0.20
+    min_validation_trades: 5
+    
+  robustness_tests:
+    parameter_sensitivity: true
+    monte_carlo_runs: 1000
+    bootstrap_samples: 500
+
+# =============================================================================
+# COMPREHENSIVE OUTPUT SETTINGS
+# =============================================================================
+output:
+  save_results: true
+  output_formats: ["csv", "json", "html", "excel", "pdf"]
+  
+  generate_charts: true
+  chart_formats: ["html", "png", "svg"]
+  top_strategies_charts: 25
+  
+  detailed_reports: true
+  include_trade_list: true
+  include_monthly_breakdown: true
+  include_yearly_breakdown: true
+  include_parameter_sensitivity: true
+  include_risk_analysis: true
+  include_robustness_tests: true
+  include_market_regime_analysis: true
+  
+  ranking_criteria:
+    primary: "risk_adjusted_return"
+    secondary: "robustness_score"
+    tertiary: "consistency_score"
+    
+  export_best_strategies: true
+  generate_trading_signals: true
+
+# =============================================================================
+# COMPREHENSIVE EXECUTION SETTINGS
+# =============================================================================
+execution:
+  parallel_processing: true
+  max_workers: 8  # Maximum parallel processing
+  
+  memory_management:
+    batch_size: 50
+    cleanup_intermediate: false  # Keep for analysis
+    max_memory_usage: 0.8
+  
+  progress_updates: true
+  log_level: "DEBUG"  # Detailed logging
+  
+  cache_data: true
+  cache_indicators: true
+  cache_strategies: true
+  cache_directory: "./comprehensive_cache"
+  
+  checkpoint_frequency: 100  # Save progress every 100 strategies
+  resume_capability: true
+
+# =============================================================================
+# COMPREHENSIVE STRATEGY PRESETS
+# =============================================================================
+strategy_presets:
+  multi_indicator_trend:
+    description: "Multi-indicator trend following with robust confirmations"
+    entry_rules: ["multiple_ma_bullish", "macd_bullish_crossover", "adx_strong_trend", "volume_surge"]
+    exit_rules: ["multiple_ma_bearish", "macd_bearish_crossover"]
+    parameters:
+      fast_ma: 12
+      medium_ma: 26
+      slow_ma: 50
+      macd_fast: 12
+      macd_slow: 26
+      macd_signal: 9
+      adx_window: 20
+      trend_threshold: 25
+      volume_multiplier: 1.3
+    
+  comprehensive_mean_reversion:
+    description: "Comprehensive mean reversion with multiple confirmations"
+    entry_rules: ["rsi_oversold", "bb_breakout_lower", "williams_r_oversold", "cmf_positive", "obv_rising"]
+    exit_rules: ["rsi_overbought", "bb_middle_cross_up", "williams_r_overbought"]
+    parameters:
+      rsi_window: 14
+      oversold_level: 30
+      bb_window: 20
+      bb_std: 2.0
+      williams_r_window: 14
+      cmf_window: 21
+    
+  volatility_breakout_comprehensive:
+    description: "Comprehensive volatility breakout strategy"
+    entry_rules: ["bb_squeeze", "atr_contraction", "volume_dry_up", "adx_weak_trend"]
+    exit_rules: ["bb_expansion", "atr_expansion", "volume_breakout", "adx_strong_trend"]
+    parameters:
+      bb_window: 20
+      bb_std: 2.0
+      atr_window: 14
+      volume_multiplier: 0.8
+      adx_window: 20
+      trend_threshold: 25
+    
+  momentum_divergence:
+    description: "Advanced momentum strategy with divergence detection"
+    entry_rules: ["rsi_divergence_bullish", "macd_histogram_rising", "price_above_vwap"]
+    exit_rules: ["rsi_divergence_bearish", "macd_histogram_falling", "price_below_vwap"]
+    parameters:
+      rsi_window: 14
+      macd_fast: 12
+      macd_slow: 26
+      macd_signal: 9
+      vwap_window: 20
+    
+  multi_timeframe_trend:
+    description: "Multi-timeframe trend confirmation strategy"
+    entry_rules: ["price_above_sma", "ema_crossover_bullish", "psar_bullish_flip", "adx_rising"]
+    exit_rules: ["price_below_sma", "ema_crossover_bearish", "psar_bearish_flip"]
+    parameters:
+      sma_window: 50
+      fast_ema: 12
+      slow_ema: 26
+      af_start: 0.02
+      af_increment: 0.02
+      af_max: 0.2
+      adx_window: 20

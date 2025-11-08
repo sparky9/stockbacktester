@@ -1,0 +1,444 @@
+
+# Weekly Trading Optimized Configuration
+# Designed to generate at least 1 trading opportunity per week
+# Balanced approach between frequency and quality
+
+# =============================================================================
+# TECHNICAL INDICATORS CONFIGURATION (Optimized for Weekly Trading)
+# =============================================================================
+technical_indicators:
+  # Shorter Moving Averages for More Frequent Signals
+  sma:
+    enabled: true
+    parameter_ranges:
+      window: [5, 10, 15, 20, 30]  # Include very short periods
+  
+  ema:
+    enabled: true
+    parameter_ranges:
+      window: [5, 8, 12, 21, 34]  # Fast EMAs for quick signals
+  
+  dema:
+    enabled: true
+    parameter_ranges:
+      window: [8, 12, 21]  # Double EMA for reduced lag
+  
+  # Sensitive Momentum Indicators
+  rsi:
+    enabled: true
+    parameter_ranges:
+      window: [7, 9, 14, 21]  # Include shorter periods
+      overbought: [65, 70, 75, 80]  # Multiple thresholds
+      oversold: [20, 25, 30, 35]  # Multiple thresholds
+  
+  stochastic:
+    enabled: true
+    parameter_ranges:
+      k_window: [5, 9, 14]  # Fast stochastic for quick signals
+      d_window: [3, 5]
+      overbought: [70, 75, 80]
+      oversold: [20, 25, 30]
+  
+  williams_r:
+    enabled: true
+    parameter_ranges:
+      window: [7, 14, 21]
+      overbought: [-20, -25, -30]
+      oversold: [-70, -75, -80]
+  
+  cci:
+    enabled: true
+    parameter_ranges:
+      window: [14, 20]
+      overbought: [100, 150, 200]
+      oversold: [-100, -150, -200]
+  
+  # Trend Indicators with Faster Settings
+  macd:
+    enabled: true
+    parameter_ranges:
+      fast_period: [5, 8, 12]  # Faster MACD
+      slow_period: [16, 21, 26]
+      signal_period: [5, 7, 9]
+  
+  adx:
+    enabled: true
+    parameter_ranges:
+      window: [14, 20]
+      trend_threshold: [15, 20, 25]
+  
+  parabolic_sar:
+    enabled: true
+    parameter_ranges:
+      af_start: [0.02, 0.03]
+      af_increment: [0.02, 0.03]
+      af_max: [0.2, 0.3]
+  
+  # Volatility Indicators
+  bollinger_bands:
+    enabled: true
+    parameter_ranges:
+      window: [10, 15, 20]  # Shorter periods for more signals
+      std_dev: [1.5, 2.0, 2.5]
+  
+  atr:
+    enabled: true
+    parameter_ranges:
+      window: [7, 14, 21]
+      multiplier: [1.0, 1.5, 2.0, 2.5]
+  
+  keltner_channels:
+    enabled: true
+    parameter_ranges:
+      window: [15, 20, 25]
+      multiplier: [1.5, 2.0, 2.5]
+  
+  # Volume Indicators
+  cmf:
+    enabled: true
+    parameter_ranges:
+      window: [14, 21]
+  
+  obv:
+    enabled: true
+    parameter_ranges: {}
+  
+  vwap:
+    enabled: true
+    parameter_ranges:
+      window: [10, 20, 30]
+  
+  ad_line:
+    enabled: true
+    parameter_ranges: {}
+
+# =============================================================================
+# RULE GENERATION CONFIGURATION (Weekly Optimized)
+# =============================================================================
+rule_generation:
+  max_combinations: 2000
+  generation_method: "mixed"  # Combine comprehensive and random
+  
+  entry_rules:
+    min_conditions: 1  # Allow simple strategies
+    max_conditions: 3  # Keep complexity reasonable
+    
+  exit_rules:
+    min_conditions: 1
+    max_conditions: 2  # Simpler exits for more frequent trading
+  
+  logical_operators:
+    - "AND"
+    - "OR"
+    - "AND_NOT"
+  
+  rule_categories:
+    trend_following: true
+    mean_reversion: true
+    momentum: true
+    volatility_breakout: true
+    volume_confirmation: true
+    multi_timeframe: false
+
+# =============================================================================
+# WEEKLY OPTIMIZED RULE DEFINITIONS
+# =============================================================================
+rule_definitions:
+  # Quick Trend Rules
+  price_above_sma:
+    description: "Price is above Simple Moving Average"
+    parameters: ["sma_window"]
+  
+  price_below_sma:
+    description: "Price is below Simple Moving Average"
+    parameters: ["sma_window"]
+  
+  sma_crossover_bullish:
+    description: "Fast SMA crosses above Slow SMA"
+    parameters: ["fast_sma", "slow_sma"]
+  
+  sma_crossover_bearish:
+    description: "Fast SMA crosses below Slow SMA"
+    parameters: ["fast_sma", "slow_sma"]
+  
+  ema_crossover_bullish:
+    description: "Fast EMA crosses above Slow EMA"
+    parameters: ["fast_ema", "slow_ema"]
+  
+  ema_crossover_bearish:
+    description: "Fast EMA crosses below Slow EMA"
+    parameters: ["fast_ema", "slow_ema"]
+  
+  # Momentum Rules (Relaxed Thresholds)
+  rsi_oversold:
+    description: "RSI is oversold"
+    parameters: ["rsi_window", "oversold_level"]
+  
+  rsi_overbought:
+    description: "RSI is overbought"
+    parameters: ["rsi_window", "overbought_level"]
+  
+  rsi_momentum_up:
+    description: "RSI showing upward momentum"
+    parameters: ["rsi_window"]
+  
+  rsi_momentum_down:
+    description: "RSI showing downward momentum"
+    parameters: ["rsi_window"]
+  
+  rsi_midline_cross_up:
+    description: "RSI crosses above 50"
+    parameters: ["rsi_window"]
+  
+  rsi_midline_cross_down:
+    description: "RSI crosses below 50"
+    parameters: ["rsi_window"]
+  
+  stoch_oversold:
+    description: "Stochastic oversold"
+    parameters: ["stoch_k", "stoch_d", "oversold_level"]
+  
+  stoch_overbought:
+    description: "Stochastic overbought"
+    parameters: ["stoch_k", "stoch_d", "overbought_level"]
+  
+  stoch_k_d_crossover:
+    description: "Stochastic %K crosses above %D"
+    parameters: ["stoch_k", "stoch_d"]
+  
+  williams_r_oversold:
+    description: "Williams %R oversold"
+    parameters: ["williams_r_window", "oversold_level"]
+  
+  williams_r_overbought:
+    description: "Williams %R overbought"
+    parameters: ["williams_r_window", "overbought_level"]
+  
+  # MACD Rules
+  macd_bullish_crossover:
+    description: "MACD bullish crossover"
+    parameters: ["macd_fast", "macd_slow", "macd_signal"]
+  
+  macd_bearish_crossover:
+    description: "MACD bearish crossover"
+    parameters: ["macd_fast", "macd_slow", "macd_signal"]
+  
+  macd_zero_cross_up:
+    description: "MACD crosses above zero"
+    parameters: ["macd_fast", "macd_slow", "macd_signal"]
+  
+  macd_zero_cross_down:
+    description: "MACD crosses below zero"
+    parameters: ["macd_fast", "macd_slow", "macd_signal"]
+  
+  macd_histogram_rising:
+    description: "MACD histogram increasing"
+    parameters: ["macd_fast", "macd_slow", "macd_signal"]
+  
+  # Bollinger Band Rules
+  bb_lower_touch:
+    description: "Price touches lower Bollinger Band"
+    parameters: ["bb_window", "bb_std"]
+  
+  bb_upper_touch:
+    description: "Price touches upper Bollinger Band"
+    parameters: ["bb_window", "bb_std"]
+  
+  bb_middle_cross_up:
+    description: "Price crosses above BB middle line"
+    parameters: ["bb_window", "bb_std"]
+  
+  bb_middle_cross_down:
+    description: "Price crosses below BB middle line"
+    parameters: ["bb_window", "bb_std"]
+  
+  bb_squeeze:
+    description: "Bollinger Bands are squeezing"
+    parameters: ["bb_window", "bb_std"]
+  
+  # Breakout Rules
+  breakout_high:
+    description: "Price breaks above recent high"
+    parameters: ["lookback_period"]
+  
+  breakdown_low:
+    description: "Price breaks below recent low"
+    parameters: ["lookback_period"]
+  
+  # Volume Rules
+  volume_spike:
+    description: "Volume spike above average"
+    parameters: ["volume_multiplier", "volume_window"]
+  
+  volume_confirmation:
+    description: "Volume confirms price move"
+    parameters: ["volume_multiplier", "volume_window"]
+  
+  # Parabolic SAR
+  psar_bullish_flip:
+    description: "Parabolic SAR flips bullish"
+    parameters: ["af_start", "af_increment", "af_max"]
+  
+  psar_bearish_flip:
+    description: "Parabolic SAR flips bearish"
+    parameters: ["af_start", "af_increment", "af_max"]
+  
+  # Simple Price Action
+  higher_high:
+    description: "Price makes higher high"
+    parameters: ["lookback_period"]
+  
+  lower_low:
+    description: "Price makes lower low"
+    parameters: ["lookback_period"]
+  
+  gap_up:
+    description: "Price gaps up"
+    parameters: ["gap_threshold"]
+  
+  gap_down:
+    description: "Price gaps down"
+    parameters: ["gap_threshold"]
+
+# =============================================================================
+# WEEKLY OPTIMIZED BACKTESTING PARAMETERS
+# =============================================================================
+backtesting:
+  initial_capital: 10000
+  commission: 0.001
+  slippage: 0.001
+  
+  position_sizing:
+    method: "fixed_percentage"
+    percentage: 0.95  # Use most of capital
+  
+  risk_management:
+    max_portfolio_risk: 0.03  # 3% risk per trade
+    stop_loss_atr_multiple: 2.0  # Reasonable stops
+    take_profit_atr_multiple: 3.0  # 1.5:1 reward/risk
+    trailing_stop_enabled: true
+    trailing_stop_atr_multiple: 1.5
+  
+  # OPTIMIZED PERFORMANCE FILTERS FOR WEEKLY TRADING
+  performance_filters:
+    min_trades: 2  # Very low minimum - just need some activity
+    min_win_rate: 0.20  # 20% win rate acceptable if profit factor is good
+    min_profit_factor: 0.8  # Allow some losing strategies if they have potential
+    max_drawdown: 0.50  # Accept higher drawdown for more opportunities
+    min_trades_per_week: 0.5  # Target at least 1 trade every 2 weeks
+    max_avg_holding_period: 10  # Max 10 days holding for weekly frequency
+
+# =============================================================================
+# TSX MARKET SPECIFIC OPTIMIZATIONS
+# =============================================================================
+tsx_optimizations:
+  # Canadian market hours (9:30 AM - 4:00 PM ET)
+  trading_hours:
+    start: "09:30"
+    end: "16:00"
+    timezone: "America/Toronto"
+  
+  # TSX specific considerations
+  market_characteristics:
+    higher_volatility: true  # TSX can be more volatile
+    currency_factor: "CAD"
+    sector_concentration: ["financials", "energy", "materials"]  # TSX heavy sectors
+  
+  # Adjusted parameters for TSX
+  indicator_adjustments:
+    atr_multiplier_adjustment: 1.2  # Slightly higher for TSX volatility
+    volume_threshold_adjustment: 0.8  # Lower volume thresholds for TSX
+    gap_threshold_adjustment: 1.1  # Slightly higher gap thresholds
+
+# =============================================================================
+# STRATEGY GENERATION OPTIMIZATION
+# =============================================================================
+strategy_generation:
+  # Focus on frequent signal generation
+  optimization:
+    method: "frequency_optimized"  # Custom method for weekly trading
+    target_trades_per_week: 1.0
+    max_holding_period: 10  # Days
+    min_signal_frequency: 0.02  # At least 2% of days should have signals
+  
+  # Template strategies for weekly trading
+  template_strategies:
+    - name: "Quick RSI Reversal"
+      entry_rules: ["rsi_oversold"]
+      exit_rules: ["rsi_overbought"]
+      parameters:
+        rsi_window: 7
+        oversold_level: 30
+        overbought_level: 70
+    
+    - name: "EMA Crossover"
+      entry_rules: ["ema_crossover_bullish"]
+      exit_rules: ["ema_crossover_bearish"]
+      parameters:
+        fast_ema: 5
+        slow_ema: 15
+    
+    - name: "Bollinger Bounce"
+      entry_rules: ["bb_lower_touch"]
+      exit_rules: ["bb_upper_touch"]
+      parameters:
+        bb_window: 15
+        bb_std: 2.0
+    
+    - name: "MACD Quick"
+      entry_rules: ["macd_bullish_crossover"]
+      exit_rules: ["macd_bearish_crossover"]
+      parameters:
+        macd_fast: 5
+        macd_slow: 16
+        macd_signal: 5
+    
+    - name: "Momentum Breakout"
+      entry_rules: ["breakout_high", "volume_spike"]
+      exit_rules: ["rsi_overbought"]
+      parameters:
+        lookback_period: 5
+        volume_multiplier: 1.5
+        rsi_window: 9
+        overbought_level: 75
+
+# =============================================================================
+# OUTPUT SETTINGS
+# =============================================================================
+output:
+  save_results: true
+  output_formats: ["csv", "json", "html"]
+  
+  generate_charts: true
+  chart_formats: ["html"]
+  top_strategies_charts: 15
+  
+  detailed_reports: true
+  include_trade_list: true
+  include_failure_analysis: true  # New feature
+  include_weekly_frequency_analysis: true  # New feature
+  
+  ranking_criteria:
+    primary: "weekly_frequency_score"  # Custom score for weekly trading
+    secondary: "total_return"
+    tertiary: "profit_factor"
+
+# =============================================================================
+# EXECUTION SETTINGS
+# =============================================================================
+execution:
+  parallel_processing: true
+  max_workers: 4
+  
+  progress_updates: true
+  log_level: "INFO"
+  
+  cache_data: true
+  cache_indicators: true
+  
+  # Weekly trading specific settings
+  weekly_optimization:
+    enabled: true
+    target_frequency: 1.0  # 1 trade per week
+    frequency_weight: 0.3  # 30% weight in scoring
+    quality_weight: 0.7  # 70% weight for performance
