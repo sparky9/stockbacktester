@@ -1,0 +1,1 @@
+"""Stock Backtester MCP Server."""
